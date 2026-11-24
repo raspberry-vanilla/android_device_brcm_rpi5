@@ -1,7 +1,9 @@
 # Audio
-persist.vendor.audio.device           u:object_r:vendor_audio_config_prop:s0
-persist.vendor.audio.pcm.card         u:object_r:vendor_audio_config_prop:s0
-persist.vendor.audio.refine_position  u:object_r:vendor_audio_config_prop:s0
+persist.vendor.audio.device                   u:object_r:vendor_audio_config_prop:s0
+persist.vendor.audio.pcm.card                 u:object_r:vendor_audio_config_prop:s0
+persist.vendor.audio.refine_position          u:object_r:vendor_audio_config_prop:s0
+persist.vendor.audio.tinyalsa.ignore_output   u:object_r:vendor_audio_config_prop:s0
+persist.vendor.audio.tinyalsa.simulate_input  u:object_r:vendor_audio_config_prop:s0
 
 # CEC
 persist.vendor.hdmi.cec_device  u:object_r:vendor_hdmi_config_prop:s0
