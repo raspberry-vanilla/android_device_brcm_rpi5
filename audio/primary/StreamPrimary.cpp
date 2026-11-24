@@ -140,6 +140,9 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
     if (refinePosition) {
         RETURN_STATUS_IF_ERROR(StreamAlsaBase::refinePosition(position));
     }
+
+    // Since not all data is actually sent to the HAL, use the position maintained by Stream class
+    // which accounts for all frames passed from / to the client.
     return ::android::OK;
 }
 
@@ -241,9 +244,9 @@ StreamPrimary::AlsaDeviceId StreamPrimary::getCardAndDeviceId(
 bool StreamPrimary::useStubStream(
         bool isInput, const ::aidl::android::media::audio::common::AudioDevice& device) {
     static const bool kSimulateInput =
-            GetBoolProperty("ro.boot.audio.tinyalsa.simulate_input", false);
+            GetBoolProperty("persist.vendor.audio.tinyalsa.simulate_input", false);
     static const bool kSimulateOutput =
-            GetBoolProperty("ro.boot.audio.tinyalsa.ignore_output", false);
+            GetBoolProperty("persist.vendor.audio.tinyalsa.ignore_output", false);
     if (isInput) {
         return kSimulateInput || device.type.type == AudioDeviceType::IN_TELEPHONY_RX ||
                device.type.type == AudioDeviceType::IN_FM_TUNER ||
