@@ -167,7 +167,6 @@ cc_library_static {
         "-DBACKEND_NDK",
     ],
     export_include_dirs: ["include"],
-    host_supported: true,
     vendor: true,
 }
 
