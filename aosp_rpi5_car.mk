@@ -71,22 +71,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/car/display_settings.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display_settings.xml
 
-# EVS
-PRODUCT_PACKAGES += \
-    android.hardware.automotive.evs-v4l2 \
-    cardisplayproxyd \
-    CarEvsCameraPreviewApp \
-    evs_app \
-    evsmanagerd
-
-PRODUCT_COPY_FILES += \
-    packages/services/Car/cpp/evs/manager/aidl/init.evs.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.evs.rc
-
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/car/evs_config_override.json:${TARGET_COPY_OUT_VENDOR}/etc/automotive/evs/config_override.json
-
-include packages/services/Car/cpp/evs/apps/sepolicy/evsapp.mk
-
 # Keylayout
 PRODUCT_PACKAGES += \
     generic_keylayout_rpi
