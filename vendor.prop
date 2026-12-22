@@ -30,7 +30,6 @@ bluetooth.profile.pan.panu.enabled?=true
 bluetooth.profile.pbap.server.enabled?=true
 bluetooth.profile.sap.server.enabled?=true
 bluetooth.profile.vcp.controller.enabled?=true
-persist.bluetooth.a2dp_aac.vbr_supported=true
 
 # CEC
 persist.vendor.hdmi.cec_device=cec0
